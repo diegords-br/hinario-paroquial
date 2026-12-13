@@ -37,13 +37,12 @@ header{background:var(--c);color:#fff;transition:background .4s}
     <div class="top"><span>Paróquia Nossa Senhora da Soledade <small>· Ministério de Música</small></span><small>Ano B · 2026–2027</small></div>
     <div class="hero">
       <div>
-        <p class="k">Tempo do Advento</p>
+        <p class="k" id="tk">Tempo do Advento</p>
         <h1 id="tt">3º Domingo</h1>
         <p id="td"></p>
       </div>
       <svg viewBox="0 0 300 220" aria-hidden="true">
-        <ellipse cx="150" cy="182" rx="128" ry="26" fill="none" stroke="#fff" stroke-width="10" opacity=".35"/>
-        <g id="velas"></g>
+        <g id="arte"></g>
       </svg>
     </div>
   </div>
@@ -56,8 +55,14 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .tabs a i{width:12px;height:12px;border-radius:50%;background:var(--k)}
 .tabs a[aria-current=true]{background:var(--c);border-color:var(--c);color:#fff}
 .tabs a[aria-current=true] i{background:#fff}
+.tabs.sub{padding-top:0}
+.tabs.sub a{min-height:40px;font-size:15px;padding:0 14px}
+.tabs.sub:empty{display:none}
 </style>
-<nav aria-label="Domingos do Advento"><div class="wrap tabs" id="tabs"></div></nav>
+<nav aria-label="Seções do hinário">
+  <div class="wrap tabs" id="tempos"></div>
+  <div class="wrap tabs sub" id="tabs"></div>
+</nav>
 
 <style>
 main{padding:12px 0 48px;min-height:40vh}
@@ -83,14 +88,23 @@ footer{padding:22px 0;font-size:14px;color:var(--soft);text-align:center}
 
 <script>
 {
-const domingos = [
-  {id:'domingo-1', nome:'1º Domingo', cor:'#5b2a86', desc:'Início do Advento e do novo ano litúrgico: vigiai, o Senhor vem. Cor litúrgica: roxo.'},
-  {id:'domingo-2', nome:'2º Domingo', cor:'#5b2a86', desc:'Preparai o caminho do Senhor. Cor litúrgica: roxo.'},
-  {id:'domingo-3', nome:'3º Domingo', cor:'#b04a74', desc:'Domingo Gaudete: alegrai-vos sempre no Senhor, Ele está perto! Cor litúrgica: rosa (ou roxo).'},
-  {id:'domingo-4', nome:'4º Domingo', cor:'#5b2a86', desc:'Às portas do Natal, com Maria que acolhe a Palavra. Cor litúrgica: roxo.'}
+// Seções principais (abas de cima), na ordem em que aparecem
+const tempos = [
+  {id:'ordinario', nome:'Ordinário da Missa', cor:'#8a6a1f', inicio:'ordinario'},
+  {id:'advento', nome:'Advento', cor:'#5b2a86', inicio:'domingo-3'}
 ];
 
-// Cada canto: domingo, parte da missa, título, autor, observação, pdf, áudio (deixe '' se não houver)
+// Páginas: o Ordinário e cada domingo do Advento
+const paginas = [
+  {id:'ordinario', tempo:'ordinario', k:'Partes fixas da missa', nome:'Ordinário da Missa', cor:'#8a6a1f',
+   desc:'Os cantos que se repetem em toda missa: Senhor, tende piedade, Glória, Santo e Cordeiro de Deus.'},
+  {id:'domingo-1', tempo:'advento', k:'Tempo do Advento', nome:'1º Domingo', cor:'#5b2a86', desc:'Início do Advento e do novo ano litúrgico: vigiai, o Senhor vem. Cor litúrgica: roxo.'},
+  {id:'domingo-2', tempo:'advento', k:'Tempo do Advento', nome:'2º Domingo', cor:'#5b2a86', desc:'Preparai o caminho do Senhor. Cor litúrgica: roxo.'},
+  {id:'domingo-3', tempo:'advento', k:'Tempo do Advento', nome:'3º Domingo', cor:'#b04a74', desc:'Domingo Gaudete: alegrai-vos sempre no Senhor, Ele está perto! Cor litúrgica: rosa (ou roxo).'},
+  {id:'domingo-4', tempo:'advento', k:'Tempo do Advento', nome:'4º Domingo', cor:'#5b2a86', desc:'Às portas do Natal, com Maria que acolhe a Palavra. Cor litúrgica: roxo.'}
+];
+
+// Cada canto: página (ordinario ou domingo-1 a domingo-4), parte da missa, título, autor, observação, pdf, áudio (deixe '' se não houver)
 const cantos = [
   {dom:'domingo-3', parte:'Entrada', titulo:'Alegrai-vos no Senhor', autor:'Pe. José Weber, SVD',
    obs:'Antífona da Entrada · Fl 4,4 e Sl 14', pdf:'pdfs/advento-3-entrada-alegrai-vos.pdf', audio:''},
@@ -100,29 +114,36 @@ const cantos = [
    obs:'', pdf:'pdfs/advento-3-comunhao-as-colinas-serao-abaixadas.pdf', audio:''}
 ];
 
-const ordem = ['Entrada','Ato penitencial','Glória','Salmo','Aclamação','Ofertório','Santo','Cordeiro','Comunhão','Final'];
+const ordem = ['Entrada','Ato penitencial','Senhor, tende piedade','Glória','Salmo','Aclamação','Ofertório','Santo','Cordeiro','Cordeiro de Deus','Comunhão','Final'];
 const esc = s => String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $ = id => document.getElementById(id);
 let atual = 'domingo-3', tocando = null, raf;
 
-function velas(n, rosa){
-  const xs=[60,115,185,240], cores=['#4b1f6f','#4b1f6f','#d36a95','#4b1f6f'];
-  $('velas').innerHTML = xs.map((x,i)=>{
-    const acesa = i<n, h=100;
-    return `<rect x="${x-14}" y="${180-h}" width="28" height="${h}" rx="4" fill="${cores[i]}" stroke="#fff" stroke-width="3"/>`+
-      (acesa?`<path d="M${x} ${180-h-34} C${x+12} ${180-h-18} ${x+8} ${180-h-4} ${x} ${180-h-4} C${x-8} ${180-h-4} ${x-12} ${180-h-18} ${x} ${180-h-34}Z" fill="#ffd66b"/>`:'')+
-      `<path d="M${x} ${180-h} v-6" stroke="#fff" stroke-width="3"/>`;
-  }).join('');
+function arte(p){
+  if(p.tempo==='advento'){
+    const n=paginas.filter(x=>x.tempo==='advento').indexOf(p)+1, xs=[60,115,185,240], cores=['#4b1f6f','#4b1f6f','#d36a95','#4b1f6f'], h=100;
+    $('arte').innerHTML='<ellipse cx="150" cy="182" rx="128" ry="26" fill="none" stroke="#fff" stroke-width="10" opacity=".35"/>'+xs.map((x,i)=>
+      `<rect x="${x-14}" y="${180-h}" width="28" height="${h}" rx="4" fill="${cores[i]}" stroke="#fff" stroke-width="3"/>`+
+      (i<n?`<path d="M${x} ${180-h-34} C${x+12} ${180-h-18} ${x+8} ${180-h-4} ${x} ${180-h-4} C${x-8} ${180-h-4} ${x-12} ${180-h-18} ${x} ${180-h-34}Z" fill="#ffd66b"/>`:'')+
+      `<path d="M${x} ${180-h} v-6" stroke="#fff" stroke-width="3"/>`).join('');
+  } else {
+    $('arte').innerHTML='<g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">'+
+      '<path d="M100 70 H200 C200 120 175 140 150 142 C125 140 100 120 100 70Z" fill="rgba(255,255,255,.15)"/>'+
+      '<path d="M150 142 V188 M115 198 C120 188 180 188 185 198Z"/></g>'+
+      '<circle cx="150" cy="44" r="26" fill="#fff"/><path d="M150 30 V58 M136 44 H164" stroke="#8a6a1f" stroke-width="4"/>';
+  }
 }
 
 function render(){
-  const d = domingos.find(x=>x.id===atual), n = domingos.indexOf(d)+1;
+  const d = paginas.find(x=>x.id===atual), t = tempos.find(x=>x.id===d.tempo);
   document.documentElement.style.setProperty('--c', d.cor);
-  $('tt').textContent = d.nome; $('td').textContent = d.desc;
-  velas(n);
-  $('tabs').innerHTML = domingos.map(x=>`<a href="#${x.id}" style="--k:${x.cor}" aria-current="${x.id===atual}"><i></i>${esc(x.nome)}</a>`).join('');
+  $('tk').textContent = d.k; $('tt').textContent = d.nome; $('td').textContent = d.desc;
+  arte(d);
+  $('tempos').innerHTML = tempos.map(x=>`<a href="#${x.id===d.tempo?atual:x.inicio}" style="--k:${x.cor}" aria-current="${x.id===d.tempo}"><i></i>${esc(x.nome)}</a>`).join('');
+  const subs = paginas.filter(x=>x.tempo===d.tempo);
+  $('tabs').innerHTML = subs.length>1 ? subs.map(x=>`<a href="#${x.id}" style="--k:${x.cor}" aria-current="${x.id===atual}"><i></i>${esc(x.nome)}</a>`).join('') : '';
   const lista = cantos.filter(c=>c.dom===atual);
-  if(!lista.length){$('list').innerHTML='<div class="empty">Os cantos deste domingo ainda serão adicionados.</div>';return}
+  if(!lista.length){$('list').innerHTML=`<div class="empty">Os cantos ${d.tempo==='ordinario'?'do Ordinário da Missa':'deste domingo'} ainda serão adicionados.</div>`;return}
   const partes = ordem.filter(p=>lista.some(c=>c.parte===p)).concat([...new Set(lista.map(c=>c.parte))].filter(p=>!ordem.includes(p)));
   $('list').innerHTML = partes.map(p=>`<h2>${esc(p)}</h2>`+lista.filter(c=>c.parte===p).map(c=>{
     const i = cantos.indexOf(c);
@@ -148,7 +169,7 @@ function tocar(i){
 }
 
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'); if(b) tocar(+b.dataset.a)});
-function rota(){const h=location.hash.slice(1);if(domingos.some(d=>d.id===h))atual=h;parar();render()}
+function rota(){const h=location.hash.slice(1);if(paginas.some(d=>d.id===h))atual=h;parar();render()}
 window.addEventListener('hashchange',rota);
 rota();
 }

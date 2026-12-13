@@ -33,7 +33,7 @@ header{background:var(--c);color:#fff;transition:background .4s}
 </style>
 <header>
   <div class="wrap">
-    <div class="top"><span>Paróquia Nossa Senhora da Soledade <small>· Ministério de Música</small></span><small>Ano A · 2026</small></div>
+    <div class="top"><span>Paróquia Nossa Senhora da Soledade <small>· Ministério de Música</small></span><small>Ano B · 2026–2027</small></div>
     <div class="hero">
       <div>
         <h1 id="tt">Advento</h1>
@@ -147,28 +147,28 @@ const tempos = [
 // Cada canto: tempo, parte da missa, título, autor, arquivos
 const cantos = [
   ['advento','Entrada','Vem, ó Luz que não se apaga','Ministério de Música'],
-  ['advento','Ato penitencial','Senhor, preparai nosso coração','Coral São José'],
+  ['advento','Ato penitencial','Senhor, preparai nosso coração','Coral da Soledade'],
   ['advento','Salmo','Salmo do 1º Domingo do Advento','Melodia própria'],
   ['advento','Ofertório','Trazemos nossa espera','Ministério de Música'],
-  ['advento','Comunhão','Maranatha, vem habitar em nós','Coral São José'],
+  ['advento','Comunhão','Maranatha, vem habitar em nós','Coral da Soledade'],
   ['natal','Entrada','Hoje nasceu o Salvador','Ministério de Música'],
-  ['natal','Glória','Glória ao Deus menino','Coral São José'],
+  ['natal','Glória','Glória ao Deus menino','Coral da Soledade'],
   ['natal','Comunhão','Na manjedoura, o Pão do Céu','Ministério de Música'],
-  ['natal','Final','Noite de paz em nossa casa','Coral São José'],
+  ['natal','Final','Noite de paz em nossa casa','Coral da Soledade'],
   ['quaresma','Entrada','Voltai a mim de todo o coração','Ministério de Música'],
   ['quaresma','Ato penitencial','Piedade, Senhor, piedade','Melodia própria'],
-  ['quaresma','Aclamação','Louvor a vós, ó Cristo','Coral São José'],
+  ['quaresma','Aclamação','Louvor a vós, ó Cristo','Coral da Soledade'],
   ['quaresma','Comunhão','No deserto, tua Palavra','Ministério de Música'],
-  ['pascoa','Entrada','O túmulo está vazio','Coral São José'],
+  ['pascoa','Entrada','O túmulo está vazio','Coral da Soledade'],
   ['pascoa','Aclamação','Aleluia da Ressurreição','Melodia própria'],
   ['pascoa','Comunhão','Ficai conosco, Senhor','Ministério de Música'],
   ['pascoa','Final','Regina Caeli','Tradicional'],
   ['comum','Entrada','Reunidos em teu nome','Ministério de Música'],
   ['comum','Glória','Glória a Deus nas alturas','Melodia própria'],
-  ['comum','Ofertório','Nossas mãos, nossa vida','Coral São José'],
+  ['comum','Ofertório','Nossas mãos, nossa vida','Coral da Soledade'],
   ['comum','Santo','Santo, Santo, Santo','Melodia própria'],
   ['comum','Comunhão','Pão partido para todos','Ministério de Música'],
-  ['comum','Final','Ide em paz, missionários','Coral São José']
+  ['comum','Final','Ide em paz, missionários','Coral da Soledade']
 ].map((c,i)=>({tempo:c[0],parte:c[1],titulo:c[2],autor:c[3],
   pdf:'pdfs/'+c[0]+'-'+i+'.pdf', audio:'audios/'+c[0]+'-'+i+'.mp3'}));
 

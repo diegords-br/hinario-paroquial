@@ -88,15 +88,6 @@ footer{padding:22px 0;font-size:14px;color:var(--soft);text-align:center}
 <section class="how">
   <div class="wrap cols">
     <div>
-      <h2>Como os arquivos ficam organizados</h2>
-      <pre>hinario-paroquial/
-├── index.html
-├── pdfs/
-│   └── advento-3-entrada-alegrai-vos.pdf
-└── audios/
-    └── (arquivos .mp3)</pre>
-    </div>
-    <div>
       <h2>Para adicionar um canto</h2>
       <ol>
         <li>Coloque o PDF na pasta <code>pdfs/</code> e, se houver, o MP3 em <code>audios/</code>.</li>
@@ -120,7 +111,11 @@ const domingos = [
 // Cada canto: domingo, parte da missa, título, autor, observação, pdf, áudio (deixe '' se não houver)
 const cantos = [
   {dom:'domingo-3', parte:'Entrada', titulo:'Alegrai-vos no Senhor', autor:'Pe. José Weber, SVD',
-   obs:'Antífona da Entrada · Fl 4,4 e Sl 14', pdf:'pdfs/advento-3-entrada-alegrai-vos.pdf', audio:''}
+   obs:'Antífona da Entrada · Fl 4,4 e Sl 14', pdf:'pdfs/advento-3-entrada-alegrai-vos.pdf', audio:''},
+  {dom:'domingo-3', parte:'Ofertório', titulo:'Do Céu vai descer o Cordeiro', autor:'L.: João de Araújo · M.: Ir. Míria T. Kolling',
+   obs:'', pdf:'pdfs/advento-3-ofertorio-do-ceu-vai-descer-o-cordeiro.pdf', audio:''},
+  {dom:'domingo-3', parte:'Comunhão', titulo:'As colinas serão abaixadas', autor:'L.: João de Araújo · M.: Ir. Míria T. Kolling',
+   obs:'', pdf:'pdfs/advento-3-comunhao-as-colinas-serao-abaixadas.pdf', audio:''}
 ];
 
 const ordem = ['Entrada','Ato penitencial','Glória','Salmo','Aclamação','Ofertório','Santo','Cordeiro','Comunhão','Final'];

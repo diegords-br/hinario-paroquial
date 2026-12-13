@@ -1,6 +1,6 @@
-# Hinário Paroquial
+# Hinário · Paróquia Nossa Senhora da Soledade (Itajubá, MG)
 
-Site do hinário da paróquia, com os cantos organizados pelos tempos do ano litúrgico
+Site do hinário da Paróquia Nossa Senhora da Soledade, com os cantos organizados pelos tempos do ano litúrgico
 (Advento, Natal, Quaresma, Páscoa e Tempo Comum). Cada canto tem a cifra/partitura em PDF
 e, quando houver, o áudio em MP3.
 

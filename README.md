@@ -17,7 +17,7 @@ hinario-paroquial/
 
 1. Coloque o PDF em `pdfs/` e o MP3 em `audios/`, com nomes simples, sem acentos nem espaços
    (ex.: `advento-entrada-vem-o-luz.pdf`).
-2. No `index.html`, encontre a lista `cantos` e acrescente uma linha com o tempo, a parte da missa,
+2. No `index.html`, encontre a lista `cantos` e acrescente uma linha com
    o domingo (`domingo-1` a `domingo-4`), a parte da missa, o título,
    o autor e o caminho do PDF e do áudio (deixe `''` se não houver áudio).
 3. Salve (faça o commit). Com o GitHub Pages ativado, o site atualiza em cerca de um minuto.

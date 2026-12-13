@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinário paroquial</title>
+<meta name="claude:search" content="Exemplo de site de hinário paroquial para GitHub Pages, com as músicas organizadas pelos tempos do ano litúrgico. A pessoa escolhe o tempo (Advento, Natal, Quaresma, Páscoa, Tempo Comum), busca por título e abre a cifra em PDF ou ouve o áudio de cada canto. A cor da página muda conforme a cor litúrgica do tempo. Parecido com um cancioneiro ou songbook digital de igreja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1b1820,#efe9f2);--soft:light-dark(#5d5866,#b3abb9);--line:light-dark(#e6e1ea,#2e2933);--card:light-dark(#faf8fb,#1b181e);--c:#5b2a86;--c2:light-dark(#efe7f6,#2a1f35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--c);color:#fff;transition:background .4s}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;font-weight:600}
+.top small{opacity:.85;font-weight:400}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{max-width:34em;margin:14px 0 0;opacity:.92}
+.hero svg{width:100%;max-width:340px;justify-self:end}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:220px;justify-self:start}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top"><span>Paróquia São José <small>· Ministério de Música</small></span><small>Ano A · 2026</small></div>
+    <div class="hero">
+      <div>
+        <h1 id="tt">Advento</h1>
+        <p id="td"></p>
+      </div>
+      <svg viewBox="0 0 320 210" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <path d="M160 40 C120 22 60 22 20 34 V186 C60 174 120 174 160 192 Z" fill="rgba(255,255,255,.12)"/>
+        <path d="M160 40 C200 22 260 22 300 34 V186 C260 174 200 174 160 192 Z" fill="rgba(255,255,255,.12)"/>
+        <path d="M160 40 V192"/>
+        <g stroke-width="1.5" opacity=".85">
+          <path d="M40 70 H140 M40 80 H140 M40 90 H140 M40 100 H140 M40 110 H140"/>
+          <path d="M180 70 H280 M180 80 H280 M180 90 H280 M180 100 H280 M180 110 H280"/>
+        </g>
+        <g fill="#fff" stroke="none">
+          <ellipse cx="62" cy="96" rx="6" ry="4.5"/><ellipse cx="88" cy="86" rx="6" ry="4.5"/><ellipse cx="114" cy="76" rx="6" ry="4.5"/>
+          <ellipse cx="204" cy="81" rx="6" ry="4.5"/><ellipse cx="232" cy="91" rx="6" ry="4.5"/><ellipse cx="258" cy="101" rx="6" ry="4.5"/>
+        </g>
+        <path d="M68 96 V60 M94 86 V50 M120 76 V40 M210 81 V45 M238 91 V55 M264 101 V65" stroke-width="2"/>
+        <path d="M40 140 H130 M40 152 H115 M180 140 H270 M180 152 H250" stroke-width="2" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}
+.tabs a i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.tabs a[aria-current=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tabs a[aria-current=true] i{background:#fff}
+</style>
+<nav aria-label="Tempos litúrgicos"><div class="wrap tabs" id="tabs"></div></nav>
+
+<style>
+main{padding:28px 0 48px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bar input{flex:1 1 260px;max-width:420px;font-size:16px;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+h2{font-size:22px;color:var(--c);margin:30px 0 10px;transition:color .3s}
+.song{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px}
+.song b{display:block;font-size:18px}
+.song span{font-size:14px;color:var(--soft)}
+.acts{display:flex;gap:8px}
+.acts button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--c);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.acts .play{background:var(--c);color:#fff}
+.prog{grid-column:1/-1;height:4px;border-radius:2px;background:var(--c2);overflow:hidden;display:none}
+.prog div{height:100%;width:0;background:var(--c)}
+.song.on .prog{display:block}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+@media(max-width:520px){.song{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Buscar canto pelo título…" aria-label="Buscar canto">
+    <span class="note">Cantos e paróquia fictícios, só para exemplo</span>
+  </div>
+  <div id="list"></div>
+</main>
+
+<style>
+.how{background:var(--c2);transition:background .4s;padding:40px 0}
+.how h2{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.how ol{margin:0;padding-left:20px}
+.how li{margin-bottom:8px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.5;margin:0;overflow-x:auto}
+footer{padding:22px 0;font-size:14px;color:var(--soft);text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:15px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+</style>
+<section class="how">
+  <div class="wrap cols">
+    <div>
+      <h2>Como este site fica no GitHub</h2>
+      <pre>hinario/
+├── index.html      ← esta página
+├── pdfs/
+│   ├── advento-entrada-1.pdf
+│   └── ...
+└── audios/
+    ├── advento-entrada-1.mp3
+    └── ...</pre>
+    </div>
+    <div>
+      <h2>Para adicionar um canto</h2>
+      <ol>
+        <li>Coloque o PDF na pasta <code>pdfs/</code> e o MP3 em <code>audios/</code>.</li>
+        <li>No <code>index.html</code>, acrescente uma linha na lista de cantos com título, parte da missa e o nome dos arquivos.</li>
+        <li>Salve no GitHub. Em cerca de um minuto o site atualiza sozinho.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer>Paróquia São José · Hinário do Ministério de Música</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// Mude para false quando publicar no GitHub Pages com os arquivos reais
+const DEMO = true;
+
+const tempos = [
+  {id:'advento', nome:'Advento', cor:'#5b2a86', desc:'Tempo de espera e preparação para a vinda do Senhor. Cor litúrgica: roxo.'},
+  {id:'natal', nome:'Natal', cor:'#9a7417', desc:'Celebração do nascimento de Jesus, até o Batismo do Senhor. Cor litúrgica: branco ou dourado.'},
+  {id:'quaresma', nome:'Quaresma', cor:'#432a63', desc:'Quarenta dias de conversão, oração e jejum rumo à Páscoa. Cor litúrgica: roxo.'},
+  {id:'pascoa', nome:'Páscoa', cor:'#a5781a', desc:'Cinquenta dias de alegria pela Ressurreição, até Pentecostes. Cor litúrgica: branco.'},
+  {id:'comum', nome:'Tempo Comum', cor:'#2c6a3a', desc:'O caminho do discipulado no dia a dia da Igreja. Cor litúrgica: verde.'}
+];
+
+// Cada canto: tempo, parte da missa, título, autor, arquivos
+const cantos = [
+  ['advento','Entrada','Vem, ó Luz que não se apaga','Ministério de Música'],
+  ['advento','Ato penitencial','Senhor, preparai nosso coração','Coral São José'],
+  ['advento','Salmo','Salmo do 1º Domingo do Advento','Melodia própria'],
+  ['advento','Ofertório','Trazemos nossa espera','Ministério de Música'],
+  ['advento','Comunhão','Maranatha, vem habitar em nós','Coral São José'],
+  ['natal','Entrada','Hoje nasceu o Salvador','Ministério de Música'],
+  ['natal','Glória','Glória ao Deus menino','Coral São José'],
+  ['natal','Comunhão','Na manjedoura, o Pão do Céu','Ministério de Música'],
+  ['natal','Final','Noite de paz em nossa casa','Coral São José'],
+  ['quaresma','Entrada','Voltai a mim de todo o coração','Ministério de Música'],
+  ['quaresma','Ato penitencial','Piedade, Senhor, piedade','Melodia própria'],
+  ['quaresma','Aclamação','Louvor a vós, ó Cristo','Coral São José'],
+  ['quaresma','Comunhão','No deserto, tua Palavra','Ministério de Música'],
+  ['pascoa','Entrada','O túmulo está vazio','Coral São José'],
+  ['pascoa','Aclamação','Aleluia da Ressurreição','Melodia própria'],
+  ['pascoa','Comunhão','Ficai conosco, Senhor','Ministério de Música'],
+  ['pascoa','Final','Regina Caeli','Tradicional'],
+  ['comum','Entrada','Reunidos em teu nome','Ministério de Música'],
+  ['comum','Glória','Glória a Deus nas alturas','Melodia própria'],
+  ['comum','Ofertório','Nossas mãos, nossa vida','Coral São José'],
+  ['comum','Santo','Santo, Santo, Santo','Melodia própria'],
+  ['comum','Comunhão','Pão partido para todos','Ministério de Música'],
+  ['comum','Final','Ide em paz, missionários','Coral São José']
+].map((c,i)=>({tempo:c[0],parte:c[1],titulo:c[2],autor:c[3],
+  pdf:'pdfs/'+c[0]+'-'+i+'.pdf', audio:'audios/'+c[0]+'-'+i+'.mp3'}));
+
+const ordem = ['Entrada','Ato penitencial','Glória','Salmo','Aclamação','Ofertório','Santo','Comunhão','Final'];
+const esc = s => String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $ = id => document.getElementById(id);
+let atual = 'advento', tocando = null;
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)}
+
+function render(){
+  const t = tempos.find(x=>x.id===atual);
+  document.documentElement.style.setProperty('--c', t.cor);
+  $('tt').textContent = t.nome; $('td').textContent = t.desc;
+  $('tabs').innerHTML = tempos.map(x=>`<a href="#${x.id}" style="--k:${x.cor}" aria-current="${x.id===atual}"><i></i>${esc(x.nome)}</a>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  const lista = cantos.filter(c => q ? c.titulo.toLowerCase().includes(q) : c.tempo===atual);
+  if(!lista.length){$('list').innerHTML='<div class="empty">Nenhum canto encontrado.</div>';return}
+  const partes = ordem.filter(p=>lista.some(c=>c.parte===p));
+  $('list').innerHTML = partes.map(p=>`<h2>${esc(p)}</h2>`+lista.filter(c=>c.parte===p).map(c=>{
+    const i = cantos.indexOf(c), tn = tempos.find(x=>x.id===c.tempo).nome;
+    return `<div class="song" id="s${i}"><div><b>${esc(c.titulo)}</b><span>${esc(c.autor)}${q?' · '+esc(tn):''}</span></div>
+    <div class="acts"><button class="play" data-a="${i}" aria-label="Ouvir ${esc(c.titulo)}">▶ Ouvir</button><button data-p="${i}">PDF</button></div>
+    <div class="prog"><div></div></div></div>`}).join('')).join('');
+}
+
+// Áudio: no site real usa o MP3; no exemplo toca uma melodia simples gerada pelo navegador
+let ctx, raf;
+function parar(){
+  if(!tocando) return;
+  tocando.stop(); cancelAnimationFrame(raf);
+  const el=$('s'+tocando.i); if(el){el.classList.remove('on');el.querySelector('.play').textContent='▶ Ouvir'}
+  tocando=null;
+}
+function tocar(i){
+  const mesmo = tocando && tocando.i===i; parar(); if(mesmo) return;
+  const el=$('s'+i), barra=el.querySelector('.prog div');
+  let dur, inicio=performance.now(), stop;
+  if(DEMO){
+    try{ctx = ctx || new (window.AudioContext||window.webkitAudioContext)()}catch(e){toast('Áudio indisponível neste navegador');return}
+    const notas=[0,2,4,5,7,5,4,2,0].map(n=>261.6*2**((n+i%5)/12)), g=ctx.createGain(); g.connect(ctx.destination);
+    const oscs=notas.map((f,k)=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=f;
+      const t0=ctx.currentTime+k*.45;e.gain.setValueAtTime(0,t0);e.gain.linearRampToValueAtTime(.18,t0+.05);e.gain.linearRampToValueAtTime(0,t0+.42);
+      o.connect(e);e.connect(g);o.start(t0);o.stop(t0+.45);return o});
+    dur=notas.length*450; stop=()=>oscs.forEach(o=>{try{o.stop()}catch(e){}});
+  } else {
+    const a=new Audio(cantos[i].audio); a.play().catch(()=>toast('Não foi possível tocar o áudio'));
+    dur=null; stop=()=>a.pause(); a.onended=parar; tocando={i,stop,a};
+  }
+  tocando = tocando && tocando.a ? tocando : {i,stop};
+  el.classList.add('on'); el.querySelector('.play').textContent='❚❚ Pausar';
+  const passo=()=>{
+    const p = DEMO ? (performance.now()-inicio)/dur : (tocando.a.currentTime/(tocando.a.duration||1));
+    barra.style.width=Math.min(p,1)*100+'%';
+    if(DEMO && p>=1){parar();return}
+    raf=requestAnimationFrame(passo)};
+  passo();
+}
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.a) tocar(+b.dataset.a);
+  if(b.dataset.p){const c=cantos[+b.dataset.p];
+    if(DEMO) toast('No site real, aqui abriria o arquivo '+c.pdf);
+    else window.location.href=c.pdf}
+});
+$('q').addEventListener('input',()=>{parar();render()});
+function rota(){const h=location.hash.slice(1);if(tempos.some(t=>t.id===h)){atual=h;$('q').value=''}parar();render()}
+window.addEventListener('hashchange',rota);
+rota();
+}
+</script>
+</body>
+</html>
